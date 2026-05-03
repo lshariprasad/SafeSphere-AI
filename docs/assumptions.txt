@@ -1,0 +1,115 @@
+================================================================
+SAFESPHERE AI – Assumptions and Limitations Document
+Road Safety Hackathon 2026 – BIMSTEC Countries | IIT Madras
+Author: Hari Prasad L S | B.E. EEE | SIMATS Saveetha School of Engineering
+================================================================
+
+1. DATA SOURCES & KNOWLEDGE BASE
+─────────────────────────────────
+- Traffic laws and fine schedules in the DriveLegal module are
+  compiled from publicly available sources:
+  (a) Indian Motor Vehicles Act, 1988 (amended 2019)
+  (b) MoRTH notifications and circulars
+  (c) State RTO publications
+  For other BIMSTEC nations (Bangladesh, Sri Lanka, Myanmar,
+  Nepal, Bhutan, Thailand), representative fine structures
+  are used as approximations. In production, these would be
+  connected to each country's respective transport authority APIs.
+
+2. AI / NLP ENGINE
+───────────────────
+- The chatbot uses Google Gemini API (gemini-1.5-flash model) for
+  natural language understanding and fallback responses.
+- An internet connection is required for Gemini API calls.
+- Without a valid API key, the system falls back to the built-in
+  keyword-based knowledge base (still functional for core queries).
+- The system does NOT retain conversation history across sessions
+  (stateless design for the prototype).
+
+3. EMERGENCY SERVICES (RoadSOS)
+─────────────────────────────────
+- The SOS feature in this prototype SIMULATES emergency dispatch.
+  No actual calls are made to ambulance or police services.
+- In production deployment, this would integrate with:
+  (a) 112 India Emergency Response Support System (ERSS)
+  (b) BIMSTEC national emergency numbers
+  (c) Twilio/MSG91 SMS APIs for contact alerting
+- GPS location capture depends on user granting browser permissions.
+  Default fallback is Chennai coordinates (13.0827, 80.2707).
+
+4. ROADWATCH PUBLIC SPENDING DATA
+───────────────────────────────────
+- Public spending records in the SQLite database are DEMO DATA
+  representative of real government road projects.
+- Amounts are approximations for demonstration purposes.
+- In production, these would be fetched via:
+  (a) MoRTH open data portal (data.gov.in)
+  (b) State PWD APIs
+  (c) BIMSTEC member country finance ministry portals
+
+5. ACCIDENT PREDICTION MODEL (PREDICTAI)
+──────────────────────────────────────────
+- The ML model (RandomForestClassifier) is trained on a synthetic
+  dataset of 48 labelled driving scenarios covering:
+  speed, weather, time of day, and traffic density.
+- In production, this would be trained on:
+  (a) NCRB road accident statistics (1970–2024)
+  (b) State-wise accident records from MoRTH
+  (c) Real-time weather API data (OpenWeatherMap)
+  (d) GPS traffic density feeds
+- The model gives indicative risk assessments only and should NOT
+  be used as the sole basis for safety decisions.
+
+6. ROAD ISSUE MAP
+──────────────────
+- The Leaflet map uses OpenStreetMap/CartoDB tiles (free tier).
+- Demo markers near Chennai are pre-seeded for visual demonstration.
+- In production, reported issues would:
+  (a) Be automatically routed to the relevant municipal authority
+  (b) Have image upload capability with AI-based severity assessment
+  (c) Include status tracking and resolution timelines
+
+7. SCALABILITY ASSUMPTIONS
+────────────────────────────
+- The current SQLite database is suitable for a prototype/demo.
+- Production deployment would migrate to:
+  PostgreSQL or MongoDB for concurrent user support.
+- The Flask development server is NOT intended for production.
+  Production would use Gunicorn + Nginx.
+- The architecture is designed so each module (DriveLegal,
+  RoadWatch, RoadSOS, PredictAI) can be independently scaled
+  as microservices.
+
+8. BIMSTEC COVERAGE
+─────────────────────
+- The platform currently has comprehensive law data for India.
+- Bangladesh, Sri Lanka, Myanmar, Nepal, Bhutan, and Thailand
+  coverage is partial (representative data only).
+- Full BIMSTEC coverage would require collaboration with each
+  nation's transport ministry.
+
+9. LANGUAGE SUPPORT
+────────────────────
+- The chatbot responds in English by default.
+- Multilingual support (Tamil, Hindi, Bengali, Sinhala, etc.)
+  is possible via Gemini's multilingual capabilities.
+  Users can prefix queries in their native language.
+
+10. COMPLIANCE
+───────────────
+- All legal information is provided for educational purposes only.
+- Users should verify current fines with official government sources.
+- SafeSphere AI does not provide legal advice.
+
+================================================================
+Software Packages Used:
+- flask==3.0.3
+- flask-cors==4.0.0
+- google-generativeai==0.7.2
+- scikit-learn==1.5.0
+- numpy==1.26.4
+- requests==2.32.3
+- Leaflet.js v1.9.4 (CDN)
+- CartoDB Dark Map Tiles (CDN)
+- Google Fonts: Space Grotesk, JetBrains Mono (CDN)
+================================================================
